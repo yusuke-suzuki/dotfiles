@@ -48,6 +48,10 @@ description: Ruby on Rails conventions. Load before writing or reviewing Rails c
 
 - Do not write through methods that skip them, such as `update_column`, `update_columns`, `update_all`, `delete`, `delete_all`, `insert_all`, `upsert_all`, `touch_all`, `update_counters` and `increment_counter`. Write through `create!`, `update!`, `save!` and `destroy!`, so that every write runs the validations and callbacks the model keeps its invariants with, and a callback added later reaches every existing write path. If a skipping method seems unavoidable, state why in the PR description. Tests are exempt when they use one to set up a state the application cannot reach, such as a backdated `created_at` or a reference to a record that no longer exists.
 
+## Migrations
+
+- Create every table with `t.timestamps`, including an insert-only table for an immutable data model: leaving out `updated_at` departs from the Rails Way that generators, gems and `touch` assume, and if a row is ever updated through `update!` or `save!` despite the design, `updated_at` records when.
+
 ## Controllers
 
 ### Strong Parameters
