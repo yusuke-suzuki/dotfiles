@@ -79,3 +79,8 @@ description: Ruby on Rails conventions. Load before writing or reviewing Rails c
 - Rescue an exception to log it as a structured error event, with context such as the record being processed, since Rake reports an uncaught one only as plain text on stderr; end that rescue with a bare `raise`. A rescue that handles the error, such as `ActiveRecord::RecordNotUnique` for idempotency, is not covered.
 - Leave retries and alerting to what triggered the task (a cron job or a scheduler) and configure them there, since a trigger such as plain cron neither retries nor alerts by default; do not retry inside the task.
 - Make a task safe to rerun from the start, since a retry repeats all of it, including side effects that ran before the failure.
+
+## RSpec
+
+- Write each behavior as an example (`it`) of its own, named after that behavior, instead of packing several behaviors into one example: the first failed expectation stops the example and hides the rest, and the example's name cannot say which behavior broke. Several expectations on one behavior, such as the attributes of one created record, still belong in one example.
+- Spec validations and associations declaratively with shoulda-matchers one-liners (`it { is_expected.to validate_presence_of(:title) }`, `it { is_expected.to belong_to(:user) }`), not by building an invalid record and inspecting its `errors`.
