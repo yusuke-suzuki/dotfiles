@@ -48,6 +48,10 @@ description: Ruby on Rails conventions. Load before writing or reviewing Rails c
 
 - Do not write through methods that skip them, such as `update_column`, `update_columns`, `update_all`, `delete`, `delete_all`, `insert_all`, `upsert_all`, `touch_all`, `update_counters` and `increment_counter`. Write through `create!`, `update!`, `save!` and `destroy!`, so that every write runs the validations and callbacks the model keeps its invariants with, and a callback added later reaches every existing write path. If a skipping method seems unavoidable, state why in the PR description. Tests are exempt when they use one to set up a state the application cannot reach, such as a backdated `created_at` or a reference to a record that no longer exists.
 
+## Migrations
+
+- Create every table with `t.timestamps`, including an insert-only table for an immutable data model: leaving out `updated_at` departs from the Rails Way that generators, gems and `touch` assume, and if a row is ever updated through `update!` or `save!` despite the design, `updated_at` records when.
+
 ## Controllers
 
 ### Strong Parameters
@@ -79,3 +83,9 @@ description: Ruby on Rails conventions. Load before writing or reviewing Rails c
 - Rescue an exception to log it as a structured error event, with context such as the record being processed, since Rake reports an uncaught one only as plain text on stderr; end that rescue with a bare `raise`. A rescue that handles the error, such as `ActiveRecord::RecordNotUnique` for idempotency, is not covered.
 - Leave retries and alerting to what triggered the task (a cron job or a scheduler) and configure them there, since a trigger such as plain cron neither retries nor alerts by default; do not retry inside the task.
 - Make a task safe to rerun from the start, since a retry repeats all of it, including side effects that ran before the failure.
+
+## RSpec
+
+- Write each behavior as an example (`it`) of its own, named after that behavior, instead of packing several behaviors into one example: the first failed expectation stops the example and hides the rest, and the example's name cannot say which behavior broke. Several expectations on one behavior, such as the attributes of one created record, still belong in one example.
+- Reproduce the condition a `context` names inside that context, with `before` or `let`/`let!`, instead of leaving it to the outer setup or to the examples, so that the context's own block shows the state its examples run in. Use `let!` or `before` for setup the examples do not reference, such as a record a query should find: a lazy `let` that nothing calls never runs, and the examples pass without the condition.
+- Spec validations and associations declaratively with shoulda-matchers one-liners (`it { is_expected.to validate_presence_of(:title) }`, `it { is_expected.to belong_to(:user) }`), not by building an invalid record and inspecting its `errors`.
