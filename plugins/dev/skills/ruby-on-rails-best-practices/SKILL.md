@@ -87,4 +87,5 @@ description: Ruby on Rails conventions. Load before writing or reviewing Rails c
 ## RSpec
 
 - Write each behavior as an example (`it`) of its own, named after that behavior, instead of packing several behaviors into one example: the first failed expectation stops the example and hides the rest, and the example's name cannot say which behavior broke. Several expectations on one behavior, such as the attributes of one created record, still belong in one example.
+- Reproduce the condition a `context` names inside that context, with `before` or `let`/`let!`, instead of leaving it to the outer setup or to the examples, so that the context's own block shows the state its examples run in. Use `let!` or `before` for setup the examples do not reference, such as a record a query should find: a lazy `let` that nothing calls never runs, and the examples pass without the condition.
 - Spec validations and associations declaratively with shoulda-matchers one-liners (`it { is_expected.to validate_presence_of(:title) }`, `it { is_expected.to belong_to(:user) }`), not by building an invalid record and inspecting its `errors`.
