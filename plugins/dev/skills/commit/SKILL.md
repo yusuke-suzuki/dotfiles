@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Create a git commit with Conventional Commits format. Invoke as soon as changes are ready — staging and message authoring are part of this workflow.
+description: Use for every git commit, as soon as changes are ready. Covers staging and authoring the Conventional Commits message.
 ---
 
 # Commit

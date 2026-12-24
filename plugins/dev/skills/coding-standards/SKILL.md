@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Standards for writing, editing, or reviewing code, and for every git/GitHub operation in development — branch, commit, push, pull request, issue, review/CI feedback, sync, squash. Load before any code change, however small, and before any git/GitHub operation, even for a bare "commit" or "push", and even when the repository has its own git rules.
+description: Load before any code change or review, and any git/GitHub operation, however small, even when the repository has its own git rules. Standards for code, branch, commit, push, pull request, issue, review/CI feedback, sync, and squash.
 ---
 
 # Coding Standards
